@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Hotspot Detection | SafeRoad AI</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#071322;
+
+color:white;
+
+}
+
+header{
+
+padding:25px;
+
+background:#0b1830;
+
+text-align:center;
+
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+
+}
+
+header h1{
+
+font-weight:700;
+
+}
+
+.container-fluid{
+
+padding:35px;
+
+}
+
+.info-card{
+
+background:#10213b;
+
+padding:25px;
+
+border-radius:20px;
+
+margin-bottom:25px;
+
+}
+
+.info-card h4{
+
+margin-bottom:20px;
+
+}
+
+#map{
+
+height:650px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.stat{
+
+background:#163053;
+
+padding:18px;
+
+border-radius:15px;
+
+margin-bottom:15px;
+
+}
+
+.stat h2{
+
+color:#2da8ff;
+
+font-weight:700;
+
+}
+
+.legend{
+
+margin-top:20px;
+
+}
+
+.legend div{
+
+margin-bottom:10px;
+
+}
+
+.dot{
+
+display:inline-block;
+
+width:15px;
+
+height:15px;
+
+border-radius:50%;
+
+margin-right:10px;
+
+}
+
+.red{
+
+background:#ef4444;
+
+}
+
+.yellow{
+
+background:#facc15;
+
+}
+
+.green{
+
+background:#22c55e;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+
+🚦 Accident Hotspot Detection
+
+</h1>
+
+<p>
+
+Interactive Accident Hotspot Map
+
+</p>
+
+</header>
+
+<div class="container-fluid">
+
+<div class="row">
+
+<div class="col-lg-3">
+
+<div class="info-card">
+
+<h4>
+
+Statistics
+
+</h4>
+
+<div class="stat">
+
+<h2>320</h2>
+
+Hotspots
+
+</div>
+
+<div class="stat">
+
+<h2>95%</h2>
+
+Prediction Accuracy
+
+</div>
+
+<div class="stat">
+
+<h2>50K+</h2>
+
+Accident Records
+
+</div>
+
+<div class="legend">
+
+<h5>
+
+Legend
+
+</h5>
+
+<div>
+
+<span class="dot red"></span>
+
+High Risk
+
+</div>
+
+<div>
+
+<span class="dot yellow"></span>
+
+Medium Risk
+
+</div>
+
+<div>
+
+<span class="dot green"></span>
+
+Low Risk
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-9">
+
+<div id="map"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+<script>
+
+var map = L.map('map').setView([23.3441,85.3096],7);
+
+// OpenStreetMap Layer
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+maxZoom:19,
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+// -----------------------------
+// HIGH RISK HOTSPOTS
+// -----------------------------
+
+var highRisk=[
+{
+name:"Ranchi",
+lat:23.3441,
+lng:85.3096
+},
+{
+name:"Jamshedpur",
+lat:22.8046,
+lng:86.2029
+},
+{
+name:"Dhanbad",
+lat:23.7957,
+lng:86.4304
+},
+{
+name:"Patna",
+lat:25.5941,
+lng:85.1376
+},
+{
+name:"Delhi",
+lat:28.6139,
+lng:77.2090
+}
+];
+
+highRisk.forEach(function(city){
+
+L.circle(
+[city.lat,city.lng],
+{
+color:'red',
+fillColor:'red',
+fillOpacity:.35,
+radius:25000
+}
+).addTo(map);
+
+L.marker([city.lat,city.lng])
+.addTo(map)
+.bindPopup(
+
+"<h5>"+city.name+"</h5>"+
+"<b>Risk :</b> High<br>"+
+"AI Prediction : 90% Accident Probability"
+
+);
+
+});
+
+// -----------------------------
+// MEDIUM RISK
+// -----------------------------
+
+var mediumRisk=[
+{
+name:"Kolkata",
+lat:22.5726,
+lng:88.3639
+},
+{
+name:"Bhubaneswar",
+lat:20.2961,
+lng:85.8245
+},
+{
+name:"Raipur",
+lat:21.2514,
+lng:81.6296
+}
+];
+
+mediumRisk.forEach(function(city){
+
+L.circle(
+[city.lat,city.lng],
+{
+color:'orange',
+fillColor:'yellow',
+fillOpacity:.30,
+radius:18000
+}
+).addTo(map);
+
+L.marker([city.lat,city.lng])
+.addTo(map)
+.bindPopup(
+
+"<h5>"+city.name+"</h5>"+
+"<b>Risk :</b> Medium<br>"+
+"AI Prediction : 62% Accident Probability"
+
+);
+
+});
+
+// -----------------------------
+// LOW RISK
+// -----------------------------
+
+var lowRisk=[
+{
+name:"Chennai",
+lat:13.0827,
+lng:80.2707
+},
+{
+name:"Bengaluru",
+lat:12.9716,
+lng:77.5946
+},
+{
+name:"Hyderabad",
+lat:17.3850,
+lng:78.4867
+}
+];
+
+lowRisk.forEach(function(city){
+
+L.circle(
+[city.lat,city.lng],
+{
+color:'green',
+fillColor:'green',
+fillOpacity:.25,
+radius:14000
+}
+).addTo(map);
+
+L.marker([city.lat,city.lng])
+.addTo(map)
+.bindPopup(
+
+"<h5>"+city.name+"</h5>"+
+"<b>Risk :</b> Low<br>"+
+"AI Prediction : 24% Accident Probability"
+
+);
+
+});
+
+</script>
+
+</body>
+
+</html>

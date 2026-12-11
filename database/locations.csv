@@ -1,0 +1,13 @@
+State,City,Latitude,Longitude,Weather,Road_Condition,Traffic_Density,Vehicle_Speed,Driver_Age,Time_Period,Severity
+Jharkhand,Ranchi,23.3441,85.3096,Rain,Wet,High,75,30,Night,High
+Jharkhand,Jamshedpur,22.8046,86.2029,Sunny,Dry,Medium,55,26,Day,Low
+Jharkhand,Dhanbad,23.7957,86.4304,Fog,Wet,High,70,45,Morning,Medium
+Jharkhand,Bokaro,23.6693,86.1511,Sunny,Dry,Low,45,35,Evening,Low
+Jharkhand,Hazaribagh,23.9966,85.3691,Rain,Wet,Medium,65,28,Night,Medium
+Bihar,Patna,25.5941,85.1376,Rain,Wet,High,80,25,Night,High
+Bihar,Gaya,24.7914,85.0002,Sunny,Dry,Low,50,29,Day,Low
+Bihar,Muzaffarpur,26.1209,85.3647,Fog,Wet,Medium,60,31,Morning,Medium
+West Bengal,Kolkata,22.5726,88.3639,Rain,Wet,High,85,27,Night,High
+Odisha,Bhubaneswar,20.2961,85.8245,Sunny,Dry,Medium,55,34,Day,Low
+Jharkhand,Angara,23.4115,85.5160,Rain,Wet,Medium,60,28,Evening,Medium
+Jharkhand,Tatisilway,23.3778,85.5035,Fog,Wet,High,70,30,Morning,High

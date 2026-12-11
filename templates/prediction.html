@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SafeRoad AI | Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#081223,#10264f);
+color:white;
+min-height:100vh;
+
+}
+
+.container{
+
+width:92%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+
+}
+
+.back{
+
+display:inline-block;
+margin-bottom:20px;
+color:white;
+text-decoration:none;
+font-size:18px;
+
+}
+
+.title{
+
+font-size:42px;
+font-weight:700;
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:#d1d5db;
+margin-bottom:30px;
+
+}
+
+.card{
+
+background:#13284d;
+padding:30px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+margin-bottom:30px;
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+
+}
+
+.input-box{
+
+display:flex;
+flex-direction:column;
+
+}
+
+.input-box label{
+
+margin-bottom:8px;
+font-weight:600;
+
+}
+
+.input-box input,
+.input-box select{
+
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+transform:translateY(-2px);
+
+}
+
+.result{
+
+margin-top:30px;
+padding:25px;
+border-radius:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+
+}
+
+.high{
+
+background:#dc2626;
+
+}
+
+.medium{
+
+background:#eab308;
+color:black;
+
+}
+
+.low{
+
+background:#16a34a;
+
+}
+
+.info-table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+.info-table td{
+
+padding:14px;
+border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.info-table td:first-child{
+
+width:35%;
+font-weight:bold;
+
+}
+
+@media(max-width:768px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.title{
+
+font-size:32px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="/" class="back">⬅ Back to Home</a>
+
+<h1 class="title">
+🚦 SafeRoad AI Prediction
+</h1>
+
+<p class="subtitle">
+Predict road accident severity using Artificial Intelligence.
+</p>
+
+<!-- SEARCH LOCATION -->
+
+<div class="card">
+
+<h2>📍 Search City / Locality</h2>
+
+<form action="/search" method="POST">
+
+<input
+type="text"
+name="city"
+placeholder="Example : Ranchi, Angara, Tatisilway, Patna"
+style="width:100%;padding:15px;font-size:18px;border-radius:10px;">
+
+<button type="submit">
+
+🔍 Search Location
+
+</button>
+
+</form>
+
+</div>
+
+<!-- MANUAL PREDICTION -->
+
+<div class="card">
+
+<h2>🤖 Manual AI Prediction</h2>
+
+<form method="POST">
+
+<div class="grid">
+
+<div class="input-box">
+
+<label>Weather</label>
+
+<select name="weather">
+
+<option>Sunny</option>
+<option>Rain</option>
+<option>Fog</option>
+<option>Cloudy</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Road Condition</label>
+
+<select name="road">
+
+<option>Dry</option>
+<option>Wet</option>
+<option>Damaged</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Traffic Density</label>
+
+<select name="traffic">
+
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Vehicle Speed (km/h)</label>
+
+<input
+type="number"
+name="speed"
+value="60"
+required>
+
+</div>
+<div class="input-box">
+
+<label>Driver Age</label>
+
+<input
+type="number"
+name="age"
+value="25"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Time Period</label>
+
+<select name="time">
+
+<option>Morning</option>
+<option>Day</option>
+<option>Evening</option>
+<option>Night</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button type="submit">
+
+🚦 Predict Accident Risk
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result
+
+{% if prediction=="High" %}
+high
+{% elif prediction=="Medium" %}
+medium
+{% else %}
+low
+{% endif %}
+
+">
+
+<h2>🤖 AI Prediction Result</h2>
+
+<br>
+
+{% if prediction=="High" %}
+
+<h1>🔴 HIGH RISK</h1>
+
+<br>
+
+<p style="font-size:18px;line-height:2;">
+
+⚠ Heavy accident probability detected.<br>
+✔ Reduce Speed<br>
+✔ Wear Seat Belt<br>
+✔ Avoid Overtaking<br>
+✔ Maintain Safe Distance<br>
+✔ Stay Alert
+
+</p>
+
+{% elif prediction=="Medium" %}
+
+<h1>🟡 MEDIUM RISK</h1>
+
+<br>
+
+<p style="font-size:18px;line-height:2;">
+
+⚠ Moderate accident probability.<br>
+✔ Drive Carefully<br>
+✔ Follow Traffic Rules<br>
+✔ Keep Safe Distance
+
+</p>
+
+{% else %}
+
+<h1>🟢 LOW RISK</h1>
+
+<br>
+
+<p style="font-size:18px;line-height:2;">
+
+✔ Road conditions appear safe.<br>
+✔ Continue Safe Driving<br>
+✔ Obey Speed Limits
+
+</p>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+{% if location %}
+
+<div class="card">
+
+<h2>📍 Location Details</h2>
+
+<table class="info-table">
+
+<tr>
+<td>State</td>
+<td>{{ location.state }}</td>
+</tr>
+
+<tr>
+<td>City / Locality</td>
+<td>{{ location.city }}</td>
+</tr>
+
+<tr>
+<td>Weather</td>
+<td>{{ location.weather }}</td>
+</tr>
+
+<tr>
+<td>Road Condition</td>
+<td>{{ location.road }}</td>
+</tr>
+
+<tr>
+<td>Traffic Density</td>
+<td>{{ location.traffic }}</td>
+</tr>
+
+<tr>
+<td>Latitude</td>
+<td>{{ location.lat }}</td>
+</tr>
+
+<tr>
+<td>Longitude</td>
+<td>{{ location.lon }}</td>
+</tr>
+
+<tr>
+<td>Prediction</td>
+<td>
+
+{% if location.prediction=="High" %}
+
+<span style="color:#ff4d4d;font-weight:bold;">
+🔴 HIGH
+</span>
+
+{% elif location.prediction=="Medium" %}
+
+<span style="color:yellow;font-weight:bold;">
+🟡 MEDIUM
+</span>
+
+{% else %}
+
+<span style="color:#00ff88;font-weight:bold;">
+🟢 LOW
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+<tr>
+<td>Google Maps</td>
+<td>
+
+<a
+href="https://www.google.com/maps?q={{ location.lat }},{{ location.lon }}"
+target="_blank"
+style="
+display:inline-block;
+padding:10px 18px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+">
+
+📍 Open in Google Maps
+
+</a>
+
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>🚑 Safety Recommendations</h2>
+
+{% if prediction=="High" %}
+
+<ul style="line-height:2;font-size:18px;">
+
+<li>🚗 Reduce vehicle speed immediately.</li>
+
+<li>🛑 Avoid unnecessary overtaking.</li>
+
+<li>🦺 Wear seat belt or helmet properly.</li>
+
+<li>📱 Do not use mobile phone while driving.</li>
+
+<li>🌧 Drive carefully during bad weather.</li>
+
+<li>🚨 Keep a safe distance from other vehicles.</li>
+
+</ul>
+
+{% elif prediction=="Medium" %}
+
+<ul style="line-height:2;font-size:18px;">
+
+<li>⚠ Stay alert while driving.</li>
+
+<li>🚗 Follow speed limits.</li>
+
+<li>🚦 Obey all traffic signals.</li>
+
+<li>🛣 Maintain safe distance.</li>
+
+<li>🌙 Drive carefully during night hours.</li>
+
+</ul>
+
+{% else %}
+
+<ul style="line-height:2;font-size:18px;">
+
+<li>✅ Road conditions appear safe.</li>
+
+<li>🚗 Continue following traffic rules.</li>
+
+<li>🛣 Maintain normal speed.</li>
+
+<li>🦺 Always wear a seat belt.</li>
+
+<li>🙂 Drive responsibly.</li>
+
+</ul>
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<h2>☎ Emergency Contacts</h2>
+
+<table class="info-table">
+
+<tr>
+
+<td>🚑 Ambulance</td>
+
+<td>108</td>
+
+</tr>
+
+<tr>
+
+<td>👮 Police</td>
+
+<td>100</td>
+
+</tr>
+
+<tr>
+
+<td>🔥 Fire Brigade</td>
+
+<td>101</td>
+
+</tr>
+
+<tr>
+
+<td>📞 National Emergency</td>
+
+<td>112</td>
+
+</tr>
+
+</table>
+
+</div>
+
+{% endif %}
+<!-- FOOTER -->
+
+<div style="text-align:center;margin-top:50px;color:#d1d5db;">
+
+<hr style="margin-bottom:20px;border:1px solid rgba(255,255,255,.15);">
+
+<h3>🚦 SafeRoad AI</h3>
+
+<p style="margin-top:10px;">
+
+Traffic Accident Prediction System using
+<b>Machine Learning + Flask + Random Forest</b>
+
+</p>
+
+<p style="margin-top:10px;">
+
+Developed By:
+<b>Ankit Kumar Gupta</b>
+
+</p>
+
+<p style="margin-top:10px;font-size:14px;">
+
+B.Tech CSE | Major Project | 2026
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+// Button Loading Animation
+
+document.querySelectorAll("form").forEach(form=>{
+
+form.addEventListener("submit",function(){
+
+let btn=this.querySelector("button");
+
+if(btn){
+
+btn.innerHTML="⏳ Processing...";
+
+btn.disabled=true;
+
+}
+
+});
+
+});
+
+// Fade Animation
+
+window.onload=function(){
+
+document.body.style.opacity="0";
+
+setTimeout(function(){
+
+document.body.style.transition="opacity 0.8s";
+
+document.body.style.opacity="1";
+
+},100);
+
+};
+
+</script>
+
+</body>
+
+</html>
